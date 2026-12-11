@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GASPOLL · Dashboard Prioritas Penagihan (DATA DUMMY)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-geo-dist-min@2.35.2/plotly-geo.min.js" defer></script>
+<script src="model.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="g-wrap">
+  <nav class="g-tabs" aria-label="Halaman dashboard">
+    <a href="#prioritas" id="tab-prioritas" class="g-tab">① Prioritas Target</a>
+    <a href="#kinerja" id="tab-kinerja" class="g-tab">② Kinerja Model</a>
+    <span class="g-tabs-ket">DATA DUMMY · prototipe tugas</span>
+  </nav>
+
+  <section id="hal-prioritas" class="g-hal">
+    <div id="hero"></div>
+    <form class="g-filter" id="filter" onsubmit="return false">
+      <div class="g-f g-ms" data-nama="kanwil" data-label="Kanwil" data-semua="Semua (29)"></div>
+      <div class="g-f g-ms" data-nama="golongan" data-label="Golongan" data-semua="Semua"></div>
+      <div class="g-f g-ms" data-nama="kepemilikan" data-label="Kepemilikan" data-semua="Semua"></div>
+      <label class="g-f"><span>Tindakan</span>
+        <select id="tindakan" title="Simulasi: anggap semua nopol diberi tindakan yang sama"></select></label>
+      <label class="g-f g-slider"><span>Nopol ditindak</span>
+        <input type="range" id="k" min="1" max="100" value="1" aria-label="Jumlah nopol ditindak">
+        <input type="number" id="k-angka" min="1" aria-label="Jumlah nopol ditindak (angka)"></label>
+    </form>
+    <div id="isi"></div>
+  </section>
+
+  <section id="hal-kinerja" class="g-hal" hidden>
+    <div id="kinerja"></div>
+  </section>
+
+  <p id="info-model" class="g-info"></p>
+  <div id="muat" class="g-muat" hidden>Menghitung…</div>
+</main>
+</body>
+</html>
